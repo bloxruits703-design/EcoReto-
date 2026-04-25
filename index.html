@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>EcoReto PRO</title>
+
+<style>
+  body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(to bottom, #81c784, #e8f5e9);
+  }
+
+  h1 {
+    color: #1b5e20;
+  }
+
+  .card {
+    background: white;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 20px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+  }
+
+  button {
+    padding: 12px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    background-color: #43a047;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    background-color: #2e7d32;
+  }
+
+  #barra {
+    width: 80%;
+    height: 20px;
+    background: #c8e6c9;
+    margin: auto;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  #progreso {
+    height: 100%;
+    width: 0%;
+    background: #2e7d32;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🌍 EcoReto PRO</h1>
+
+<div class="card">
+  <h2 id="puntos">Puntos: 0</h2>
+  <h3 id="nivel">Nivel: Eco-Novato</h3>
+
+  <div id="barra">
+    <div id="progreso"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🎯 Retos</h2>
+  <button onclick="sumarPuntos()">♻️ Reciclar</button>
+  <button onclick="sumarPuntos()">🚿 Ahorrar agua</button>
+  <button onclick="sumarPuntos()">🛍️ No usar plástico</button>
+</div>
+
+<div class="card">
+  <h2>🌱 Tip ecológico</h2>
+  <p id="tip">Apaga las luces que no uses</p>
+  <button onclick="cambiarTip()">Nuevo tip</button>
+</div>
+
+<div class="card">
+  <h2>🏆 Ranking</h2>
+  <p>1. Ana - 120 pts</p>
+  <p>2. Luis - 90 pts</p>
+  <p id="yo">3. Tú - 0 pts</p>
+</div>
+
+<audio id="sonido">
+  <source src="https://www.soundjay.com/buttons/sounds/button-3.mp3">
+</audio>
+
+<script>
+let puntos = 0;
+
+let tips = [
+  "Cierra la llave al cepillarte",
+  "Usa bolsas reutilizables",
+  "Apaga luces innecesarias",
+  "Recicla botellas",
+  "Evita el plástico de un solo uso"
+];
+
+function sumarPuntos() {
+  puntos += 10;
+
+  document.getElementById("puntos").innerText = "Puntos: " + puntos;
+  document.getElementById("yo").innerText = "3. Tú - " + puntos + " pts";
+
+  document.getElementById("sonido").play();
+
+  // Niveles
+  if (puntos >= 100) {
+    document.getElementById("nivel").innerText = "Nivel: Eco-Master";
+  } else if (puntos >= 50) {
+    document.getElementById("nivel").innerText = "Nivel: Eco-Héroe";
+  }
+
+  // Barra de progreso
+  let progreso = (puntos % 100);
+  document.getElementById("progreso").style.width = progreso + "%";
+}
+
+function cambiarTip() {
+  let random = Math.floor(Math.random() * tips.length);
+  document.getElementById("tip").innerText = tips[random];
+}
+</script>
+
+</body>
+</html>
